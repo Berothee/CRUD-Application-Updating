@@ -1,0 +1,130 @@
+<div class="container-fluid mt-4">
+
+  <h2 class="text-center mb-4">Books List</h2>
+
+  <div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-dark">
+        <tr>
+          <th>ISBN</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Description</th>
+          <th>Published Year</th>
+          <th>Publisher</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let book of Books; let i = index">
+
+          <!-- Display book information -->
+          <ng-container *ngIf="editingId !== book._id">
+
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.description }}</td>
+            <td>{{ book.published_year }}</td>
+            <td>{{ book.publisher }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm me-2"
+                (click)="editBook(book)">
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                (click)="delete(book._id, i)">
+                Delete
+              </button>
+            </td>
+
+          </ng-container>
+
+          <!-- Edit book information -->
+          <ng-container *ngIf="editingId === book._id">
+
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="editedBook.isbn">
+            </td>
+
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="editedBook.title">
+            </td>
+
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="editedBook.author">
+            </td>
+
+            <td>
+              <textarea
+                class="form-control"
+                [(ngModel)]="editedBook.description">
+              </textarea>
+            </td>
+
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="editedBook.published_year">
+            </td>
+
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="editedBook.publisher">
+            </td>
+
+            <td>
+              <button
+                type="button"
+                class="btn btn-success btn-sm me-2"
+                (click)="saveBook()">
+                Save
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                (click)="cancelEdit()">
+                Cancel
+              </button>
+            </td>
+
+          </ng-container>
+
+        </tr>
+
+        <tr *ngIf="Books.length === 0">
+          <td colspan="7" class="text-center">
+            No books available.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
